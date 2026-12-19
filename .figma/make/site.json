@@ -1,0 +1,11 @@
+{
+  "title": "H2H",
+  "description": "A mobile pickup desk for receiving parcels, checking collection codes, and recording handovers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
