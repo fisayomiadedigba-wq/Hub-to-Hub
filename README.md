@@ -14,7 +14,8 @@ A comprehensive logistics management system built with React, Vite, and Firebase
 - 🔐 Firebase Authentication (Email/Password)
 - 📊 Real-time data with Firestore
 - 🔔 Push notifications with Firebase Cloud Messaging
-- 📦 Parcel lifecycle management (receive → payment → pickup)
+- �️ Image storage with Cloudinary
+- �📦 Parcel lifecycle management (receive → payment → pickup)
 - 🏢 Multi-branch support
 - 📱 Mobile-responsive design
 - 🌙 Dark mode support
@@ -68,15 +69,25 @@ The app will be available at `http://localhost:8443`
 - **Firestore Database**: Create database (start in test mode)
 - **Cloud Messaging**: Enable and configure web push
 
-### 3. Configure Firebase
+### 3. Configure Cloudinary
+1. Go to [Cloudinary Console](https://cloudinary.com/console)
+2. Create an account or sign in
+3. Navigate to Settings > Upload
+4. Create an upload preset named "Hub to hub" with:
+   - Signing mode: Unsigned
+   - Allowed formats: jpg, png, webp
+   - Max file size: 5MB
+5. Update `src/cloudinary/config.ts` with your API secret (for server-side operations)
+
+### 4. Configure Firebase
 The Firebase configuration is already set up in `src/firebase/config.ts` with your project credentials.
 
-### 4. Deploy Firestore Rules
+### 5. Deploy Firestore Rules
 1. Go to Firebase Console > Firestore Database > Rules
 2. Copy the contents of `firestore.rules`
 3. Paste and publish
 
-### 5. Deploy Cloud Functions
+### 6. Deploy Cloud Functions
 ```bash
 cd functions
 pnpm install
@@ -94,6 +105,9 @@ src/
 │   ├── types.ts           # TypeScript interfaces
 │   ├── firestore.ts       # Firestore service functions
 │   └── messaging.ts       # FCM utilities
+├── cloudinary/
+│   ├── config.ts          # Cloudinary configuration
+│   └── upload.ts         # Image upload utilities
 ├── context/
 │   ├── AuthContext.tsx    # Authentication state
 │   ├── NotificationContext.tsx  # Notification system
@@ -103,6 +117,7 @@ src/
 │   ├── QRScanner.tsx
 │   ├── ParcelTimeline.tsx
 │   ├── AuditLog.tsx
+│   ├── ImageUpload.tsx    # Cloudinary image upload
 │   └── ...
 ├── AdminDashboard.tsx     # Admin interface
 ├── ManagerDashboard.tsx   # Manager interface

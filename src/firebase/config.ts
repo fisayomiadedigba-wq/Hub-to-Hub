@@ -1,7 +1,6 @@
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app'
 import { getAuth, Auth } from 'firebase/auth'
 import { getFirestore, Firestore } from 'firebase/firestore'
-import { getStorage, FirebaseStorage } from 'firebase/storage'
 import { getMessaging, Messaging } from 'firebase/messaging'
 import { getAnalytics, Analytics } from 'firebase/analytics'
 
@@ -19,7 +18,6 @@ const firebaseConfig = {
 let app: FirebaseApp
 let auth: Auth
 let db: Firestore
-let storage: FirebaseStorage
 let messaging: Messaging | null = null
 let analytics: Analytics | null = null
 
@@ -28,7 +26,6 @@ export function initializeFirebase() {
     app = initializeApp(firebaseConfig)
     auth = getAuth(app)
     db = getFirestore(app)
-    storage = getStorage(app)
     
     // Initialize Analytics only in browser environment
     if (typeof window !== 'undefined') {
@@ -51,7 +48,6 @@ export function initializeFirebase() {
     app = getApps()[0]
     auth = getAuth(app)
     db = getFirestore(app)
-    storage = getStorage(app)
   }
 }
 
@@ -68,11 +64,6 @@ export function getFirebaseAuth(): Auth {
 export function getFirebaseFirestore(): Firestore {
   if (!db) initializeFirebase()
   return db!
-}
-
-export function getFirebaseStorage(): FirebaseStorage {
-  if (!storage) initializeFirebase()
-  return storage!
 }
 
 export function getFirebaseMessaging(): Messaging | null {
